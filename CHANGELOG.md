@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ready for PyPI: author, keywords, classifiers and project URLs in the package metadata, and a `release.yml` workflow that publishes through trusted publishing when a `v*` tag matching the version is pushed.
 - **Fix: `trainsentry scan DATASET` did not work.** With a single command and no callback, Typer collapsed the app, so the documented invocation (and aisec-suite's `python -m trainsentry.cli scan ...`) failed with "Got unexpected extra argument(s)". `scan` is a real subcommand again; `--version` is added.
 - **Fix: crashes on valid and malformed datasets.** `content` given as a list of parts (OpenAI/Anthropic chat format) raised `TypeError`; a JSONL line that is not an object, or a message that is not an object, raised `AttributeError`. Content parts are now read, and non-object records/messages are skipped.
 - **Security fix: instructions hidden in Unicode tag characters were not detected.** The phrase checks now match the text a model reads (`trainsentry/normalize.py`): tag characters are decoded, zero-width characters cannot split a phrase, full-width letters are folded.
